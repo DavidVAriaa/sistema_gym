@@ -1,0 +1,125 @@
+<div class="fade-enter fade-enter-active">
+
+    <div class="header-actions">
+        <div class="search-bar">
+            <i class="fa-solid fa-search"></i>
+            <input type="text" id="busquedaEntrenador" placeholder="Buscar entrenador por nombre o cédula...">
+        </div>
+        <button class="btn btn-primary" id="btnNuevoEntrenador">
+            <i class="fa-solid fa-plus" style="margin-right: 0.5rem;"></i> Agregar Entrenador
+        </button>
+    </div>
+
+    <div class="data-table-wrapper">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Cédula</th>
+                    <th>Teléfono</th>
+                    <th>% Pago</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="tablaEntrenadores">
+                <tr><td colspan="6" class="text-center">Cargando...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal Formulario Entrenador -->
+<div class="modal-overlay" id="modalEntrenador">
+    <div class="modal-content" style="width: 500px">
+        <div class="modal-header">
+            <h3 id="modalTitleEnt">Nuevo Entrenador</h3>
+            <button class="btn-icon" id="btnCerrarModalEnt"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body">
+            <form id="formEntrenador">
+                <input type="hidden" id="entId">
+                <div class="form-group">
+                    <label class="form-label">Nombre Completo *</label>
+                    <input type="text" id="entNombre" class="form-control" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Cédula *</label>
+                        <input type="text" id="entCedula" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Teléfono</label>
+                        <input type="text" id="entTelefono" class="form-control">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Porcentaje de Pago (%) *</label>
+                        <input type="number" id="entPorcentaje" class="form-control" step="0.1" min="0" max="100" required>
+                    </div>
+                    <div class="form-group" id="groupEntEstado" style="display: none;">
+                        <label class="form-label">Estado</label>
+                        <select id="entEstado" class="form-control">
+                            <option value="activo">Activo</option>
+                            <option value="inactivo">Inactivo</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="formEntMsg" style="color:var(--color-danger); font-size: 0.875rem; margin-top: 1rem;"></div>
+            </form>
+        </div>
+        <div class="modal-footer" style="justify-content: space-between;">
+            <div>
+                <!-- Omit delete button for new records -->
+                <button class="btn btn-secondary" id="btnEliminarEnt" style="display:none; color: var(--color-danger); border-color: var(--color-danger);">
+                    Dar de baja
+                </button>
+            </div>
+            <div>
+                <button class="btn btn-secondary" id="btnCancelarModalEnt">Cancelar</button>
+                <button class="btn btn-primary" id="btnGuardarEnt">Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Pagar a Entrenador -->
+<div class="modal-overlay" id="modalPagoEntrenador">
+    <div class="modal-content" style="width: 450px;">
+        <div class="modal-header">
+            <h3>Registrar Pago</h3>
+            <button class="btn-icon" onclick="document.getElementById('modalPagoEntrenador').classList.remove('active')"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body">
+            <div style="margin-bottom: 1.5rem;">
+                <h4 id="lblPagoNombre" style="margin-bottom: 0.25rem;"></h4>
+                <p style="color: var(--color-text-muted); font-size: 0.875rem;">Porcentaje Acordado: <strong id="lblPagoPorcentaje"></strong></p>
+            </div>
+
+            <form id="formPago">
+                <input type="hidden" id="pagoEntId">
+                <div class="form-group">
+                    <label class="form-label">Monto a pagar ($) *</label>
+                    <input type="number" id="pagoMonto" class="form-control" step="0.01" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Descripción o Periodo</label>
+                    <input type="text" id="pagoDesc" class="form-control" placeholder="Ej: Pago quincena del 1 al 15, comisiones...">
+                </div>
+
+                <div class="card mt-3" style="background-color: var(--color-bg-base);">
+                    <p style="font-size: 0.875rem; color: var(--color-text-muted);">
+                        <i class="fa-solid fa-circle-info"></i> Este monto se descontará automáticamente del cuadre diario de hoy.
+                    </p>
+                </div>
+            </form>
+            <div id="pagoMsg" style="color:var(--color-danger); font-size: 0.875rem; margin-top: 1rem;"></div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="document.getElementById('modalPagoEntrenador').classList.remove('active')">Cancelar</button>
+            <button class="btn btn-primary" id="btnGuardarPago">Confirmar Pago</button>
+        </div>
+    </div>
+</div>

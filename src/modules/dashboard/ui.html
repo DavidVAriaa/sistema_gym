@@ -1,0 +1,155 @@
+<style>
+    .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .kpi-card {
+        background-color: var(--color-bg-card);
+        border-radius: var(--radius-lg);
+        padding: 1.5rem;
+        border: 1px solid var(--border-color);
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .kpi-card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+        border-color: var(--color-primary);
+    }
+
+    .kpi-content h4 {
+        color: var(--color-text-muted);
+        font-size: 0.875rem;
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+    }
+
+    .kpi-content .kpi-value {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: var(--color-text-main);
+    }
+
+    .kpi-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: var(--radius-md);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+    }
+
+    .kpi-primary .kpi-icon { background-color: rgba(255, 202, 0, 0.1); color: var(--color-primary); }
+    .kpi-success .kpi-icon { background-color: rgba(16, 185, 129, 0.1); color: var(--color-success); }
+    .kpi-danger .kpi-icon { background-color: rgba(239, 68, 68, 0.1); color: var(--color-danger); }
+    .kpi-warning .kpi-icon { background-color: rgba(245, 158, 11, 0.1); color: var(--color-warning); }
+    .kpi-info .kpi-icon { background-color: rgba(59, 130, 246, 0.1); color: var(--color-info); }
+
+    .dashboard-actions {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    .action-card {
+        flex: 1;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+</style>
+
+<div class="fade-enter fade-enter-active">
+    <!-- Quick Actions -->
+    <div class="dashboard-actions">
+        <div class="card action-card btn-secondary" id="btnPaseLibre">
+            <div class="kpi-icon" style="background-color: var(--color-bg-base); color: var(--color-text-main);">
+                <i class="fa-solid fa-person-walking-arrow-right"></i>
+            </div>
+            <div>
+                <h4 style="margin:0;">Pase Manual / Libre</h4>
+                <small style="color:var(--color-text-muted)">Registrar entrada sin membresía</small>
+            </div>
+        </div>
+        <div class="card action-card btn-secondary" id="btnRegistrarVenta">
+            <div class="kpi-icon" style="background-color: var(--color-bg-base); color: var(--color-text-main);">
+                <i class="fa-solid fa-cash-register"></i>
+            </div>
+            <div>
+                <h4 style="margin:0;">Nueva Venta</h4>
+                <small style="color:var(--color-text-muted)">Vender productos en recepción</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- KPIs -->
+    <div class="kpi-grid">
+        <div class="kpi-card kpi-info">
+            <div class="kpi-content">
+                <h4>Clientes Activos</h4>
+                <div class="kpi-value" id="kpiClientes">0</div>
+            </div>
+            <div class="kpi-icon">
+                <i class="fa-solid fa-users"></i>
+            </div>
+        </div>
+
+        <div class="kpi-card kpi-success">
+            <div class="kpi-content">
+                <h4>Ventas del Día</h4>
+                <div class="kpi-value" id="kpiVentas">$0.00</div>
+            </div>
+            <div class="kpi-icon">
+                <i class="fa-solid fa-sack-dollar"></i>
+            </div>
+        </div>
+
+        <div class="kpi-card kpi-danger">
+            <div class="kpi-content">
+                <h4>Membresías Vencidas</h4>
+                <div class="kpi-value" id="kpiVencidas">0</div>
+            </div>
+            <div class="kpi-icon">
+                <i class="fa-solid fa-circle-xmark"></i>
+            </div>
+        </div>
+
+        <div class="kpi-card kpi-warning">
+            <div class="kpi-content">
+                <h4>Vencen < 5 Días</h4>
+                <div class="kpi-value" id="kpiPorVencer">0</div>
+            </div>
+            <div class="kpi-icon">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+            </div>
+        </div>
+
+        <div class="kpi-card kpi-primary">
+            <div class="kpi-content">
+                <h4>Total Mes</h4>
+                <div class="kpi-value" id="kpiTotalMes">$0.00</div>
+            </div>
+            <div class="kpi-icon">
+                <i class="fa-solid fa-chart-line"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alerts Section (Mocked for layout) -->
+    <div class="card">
+        <h3 style="margin-bottom: 1rem; color: var(--color-text-main);">
+            <i class="fa-solid fa-bell" style="color: var(--color-primary); margin-right: 0.5rem;"></i>
+            Alertas y Notificaciones
+        </h3>
+        <p style="color: var(--color-text-muted);">No hay notificaciones recientes.</p>
+    </div>
+</div>

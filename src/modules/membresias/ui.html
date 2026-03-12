@@ -1,0 +1,147 @@
+<style>
+/* Membresias Module Styles */
+.membresia-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.summary-card {
+    background-color: var(--color-bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.summary-card .title {
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+}
+
+.summary-card .value {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.val-activas { color: var(--color-success); }
+.val-por-vencer { color: var(--color-warning); }
+.val-vencidas { color: var(--color-danger); }
+
+</style>
+
+<div class="fade-enter fade-enter-active">
+    
+    <!-- Top Summary Dashboard for Memberships -->
+    <div class="membresia-summary">
+        <div class="summary-card">
+            <span class="title">Activas</span>
+            <span class="value val-activas" id="sumActivas">0</span>
+        </div>
+        <div class="summary-card">
+            <span class="title">Vencen pronto (< 5 días)</span>
+            <span class="value val-por-vencer" id="sumPorVencer">0</span>
+        </div>
+        <div class="summary-card">
+            <span class="title">Vencidas</span>
+            <span class="value val-vencidas" id="sumVencidas">0</span>
+        </div>
+    </div>
+
+    <!-- Actions and Filters -->
+    <div class="header-actions">
+        <div class="search-bar">
+            <i class="fa-solid fa-search"></i>
+            <input type="text" id="busquedaMembresia" placeholder="Buscar por cliente o cédula...">
+        </div>
+        
+        <div style="display: flex; gap: 1rem;">
+            <select id="filtroEstado" class="form-control" style="width: auto;">
+                <option value="todas">Todas</option>
+                <option value="activas">Activas</option>
+                <option value="vencidas">Vencidas</option>
+            </select>
+            <button class="btn btn-primary" id="btnNuevaMembresia">
+                <i class="fa-solid fa-plus" style="margin-right: 0.5rem;"></i> Nueva Membresía
+            </button>
+        </div>
+    </div>
+
+    <!-- Data Table -->
+    <div class="data-table-wrapper">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Cliente</th>
+                    <th>Cédula</th>
+                    <th>Tipo</th>
+                    <th>Inicio</th>
+                    <th>Fin</th>
+                    <th>Estado</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody id="tablaMembresias">
+                <tr><td colspan="7" class="text-center">Cargando...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<!-- Modal Nueva Membresia -->
+<div class="modal-overlay" id="modalMembresia">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Registrar Membresía</h3>
+            <button class="btn-icon" id="btnCerrarModalMem"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body">
+            <form id="formMembresia">
+                <div class="form-group">
+                    <label class="form-label">Cliente (Busque o seleccione) *</label>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <select id="memClienteSelect" class="form-control" required style="flex:1;">
+                            <option value="">Cargando clientes...</option>
+                        </select>
+                        <button type="button" class="btn btn-secondary" id="btnIrAClientesMem">
+                            <i class="fa-solid fa-user-plus"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Tipo de Membresía *</label>
+                        <select id="memTipo" class="form-control" required>
+                            <option value="" disabled selected>Seleccione...</option>
+                            <option value="diaria">Diaria (1 día)</option>
+                            <option value="semanal">Semanal (7 días)</option>
+                            <option value="quincenal">Quincenal (15 días)</option>
+                            <option value="mensual">Mensual (30 días)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Costo Cobrado ($) *</label>
+                        <input type="number" id="memPrecio" class="form-control" step="0.01" min="0" required placeholder="0.00">
+                    </div>
+                </div>
+
+                <div class="card mt-3" style="background-color: var(--color-bg-base);">
+                    <p style="font-size: 0.875rem; color: var(--color-text-muted);">
+                        <i class="fa-solid fa-info-circle"></i> Si el cliente tiene una membresía activa, los días se sumarán a partir del día de su vencimiento actual. Módulo <b>offline</b> automático.
+                    </p>
+                </div>
+
+                <div id="formMemMsg" style="color:var(--color-danger); font-size: 0.875rem; margin-top: 1rem;"></div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" id="btnCancelarModalMem">Cancelar</button>
+            <button class="btn btn-primary" id="btnGuardarMembresia">Registrar Pago</button>
+        </div>
+    </div>
+</div>

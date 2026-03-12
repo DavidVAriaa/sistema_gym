@@ -1,0 +1,73 @@
+<div class="fade-enter fade-enter-active">
+    <div class="header-actions">
+        <div class="search-bar">
+            <i class="fa-solid fa-search"></i>
+            <input type="text" id="busquedaProducto" placeholder="Buscar producto...">
+        </div>
+        <button class="btn btn-primary" id="btnNuevoProducto">
+            <i class="fa-solid fa-plus" style="margin-right: 0.5rem;"></i> Nuevo Producto
+        </button>
+    </div>
+
+    <div class="data-table-wrapper">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Precio</th>
+                    <th>Stock Disponible</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="tablaProductos">
+                <tr><td colspan="5" class="text-center">Cargando...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal Formulario Producto -->
+<div class="modal-overlay" id="modalProducto">
+    <div class="modal-content" style="width: 400px;">
+        <div class="modal-header">
+            <h3 id="modalTitleProd">Nuevo Producto</h3>
+            <button class="btn-icon" id="btnCerrarModalProd"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body">
+            <form id="formProducto">
+                <input type="hidden" id="prodId">
+                
+                <div class="form-group">
+                    <label class="form-label">Nombre del Producto *</label>
+                    <input type="text" id="prodNombre" class="form-control" required placeholder="Ej: Agua, Proteína...">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Precio ($) *</label>
+                        <input type="number" id="prodPrecio" class="form-control" step="0.01" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Stock *</label>
+                        <input type="number" id="prodStock" class="form-control" min="0" required>
+                    </div>
+                </div>
+
+                <div class="form-group" id="groupProdEstado" style="display: none;">
+                    <label class="form-label">Estado</label>
+                    <select id="prodEstado" class="form-control">
+                        <option value="activo">Activo</option>
+                        <option value="inactivo">Inactivo</option>
+                    </select>
+                </div>
+
+                <div id="formProdMsg" style="color:var(--color-danger); font-size: 0.875rem; margin-top: 1rem;"></div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" id="btnCancelarModalProd">Cancelar</button>
+            <button class="btn btn-primary" id="btnGuardarProd">Guardar</button>
+        </div>
+    </div>
+</div>

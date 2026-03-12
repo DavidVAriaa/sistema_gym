@@ -1,0 +1,244 @@
+<style>
+/* Client Details Styles */
+.details-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.details-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.client-profile-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.client-avatar {
+    width: 64px;
+    height: 64px;
+    background-color: var(--color-bg-card);
+    border: 2px solid var(--color-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: var(--color-primary);
+}
+
+.client-title h2 { margin: 0; }
+.client-title p { color: var(--color-text-muted); margin: 0; font-size: 0.875rem; }
+
+.tabs {
+    display: flex;
+    gap: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 1.5rem;
+}
+
+.tab-btn {
+    background: transparent;
+    border: none;
+    color: var(--color-text-muted);
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    font-weight: 500;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.tab-btn:hover {
+    color: var(--color-text-main);
+}
+
+.tab-btn.active {
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.info-card {
+    background-color: var(--color-bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+}
+
+.info-card h4 {
+    color: var(--color-primary);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.info-row {
+    margin-bottom: 0.75rem;
+}
+
+.info-label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+}
+
+.info-value {
+    font-weight: 500;
+}
+
+</style>
+
+<div class="fade-enter fade-enter-active details-container" id="clienteDetalleContainer">
+    
+    <div class="details-header">
+        <div class="client-profile-header">
+            <button class="btn btn-secondary" id="btnVolverClientes" title="Volver a la lista">
+                <i class="fa-solid fa-arrow-left"></i>
+            </button>
+            <div class="client-avatar">
+                <i class="fa-solid fa-user"></i>
+            </div>
+            <div class="client-title">
+                <h2 id="detalleNombre">Cargando...</h2>
+                <p>ID: <span id="detalleId">#</span> | Cédula: <span id="detalleCedula"></span> | Registro: <span id="detalleRegistro"></span></p>
+                <div class="mt-1"><span class="status-badge" id="detalleEstado"></span></div>
+            </div>
+        </div>
+        
+        <div class="header-actions">
+            <!-- Funcionalidad futura biométrico -->
+            <button class="btn btn-secondary" title="Biométrico">
+                <i class="fa-solid fa-fingerprint"></i> Vincular Huella
+            </button>
+            <!-- Funcionalidad Membresías -->
+            <button class="btn btn-primary" id="btnIrMembresias" style="margin-left: 0.5rem;">
+                <i class="fa-solid fa-id-card"></i> Gestionar Membresía
+            </button>
+        </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="tab-general">General & Contacto</button>
+        <button class="tab-btn" data-tab="tab-medica">Información Médica</button>
+    </div>
+
+    <!-- TAB 1: General y Contacto -->
+    <div class="tab-content active" id="tab-general">
+        <div class="info-grid">
+            
+            <div class="info-card">
+                <h4><i class="fa-solid fa-address-card"></i> Datos Personales</h4>
+                <div class="info-row">
+                    <span class="info-label">Teléfono</span>
+                    <span class="info-value" id="valTelefono"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Sexo</span>
+                    <span class="info-value" id="valSexo"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Fecha Nacimiento</span>
+                    <span class="info-value" id="valNacimiento"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Dirección</span>
+                    <span class="info-value" id="valDireccion"></span>
+                </div>
+            </div>
+
+            <!-- Contacto de Emergencia Form -->
+            <div class="info-card">
+                <h4><i class="fa-solid fa-phone-volume"></i> Contacto de Emergencia</h4>
+                <form id="formContactoEmergencia">
+                    <div class="form-group">
+                        <label class="form-label">Nombre</label>
+                        <input type="text" id="ce_nombre" class="form-control" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Teléfono</label>
+                            <input type="text" id="ce_telefono" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Parentesco</label>
+                            <input type="text" id="ce_parentesco" class="form-control" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-secondary btn-sm" style="width: 100%;">Guardar Contacto</button>
+                </form>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- TAB 2: Medica -->
+    <div class="tab-content" id="tab-medica">
+        <div class="info-card">
+            <h4><i class="fa-solid fa-notes-medical"></i> Ficha Médica</h4>
+            <form id="formInfoMedica">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Lesiones Previas</label>
+                        <textarea id="im_lesiones" class="form-control" rows="2" placeholder="Describa lesiones si existen..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Enfermedades</label>
+                        <textarea id="im_enfermedades" class="form-control" rows="2" placeholder="Asma, hipertensión, diabetes..."></textarea>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Alergias</label>
+                        <input type="text" id="im_alergias" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Medicamentos Actuales</label>
+                        <input type="text" id="im_medicamentos" class="form-control">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Observaciones Adicionales</label>
+                    <textarea id="im_observaciones" class="form-control" rows="2"></textarea>
+                </div>
+                
+                <div style="display: flex; justify-content: flex-end;">
+                    <button type="submit" class="btn btn-primary">Guardar Ficha Médica</button>
+                    <span id="msgExtraSave" style="margin-left: 1rem; align-self: center; font-size: 0.875rem; color: var(--color-success);"></span>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>

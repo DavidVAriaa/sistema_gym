@@ -1,0 +1,211 @@
+<style>
+/* Cuadres (Financial Reports) Styles */
+.report-period {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.report-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.report-card {
+    background: var(--color-bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+}
+
+.report-card.balance-positive {
+    border-left: 4px solid var(--color-success);
+}
+
+.report-card.balance-negative {
+    border-left: 4px solid var(--color-danger);
+}
+
+.rc-title {
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.rc-value {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.val-green { color: var(--color-success); }
+.val-red { color: var(--color-danger); }
+.val-primary { color: var(--color-primary); }
+
+.tabs {
+    display: flex;
+    gap: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 1.5rem;
+}
+
+.tab-btn {
+    background: transparent;
+    border: none;
+    color: var(--color-text-muted);
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    font-weight: 500;
+    border-bottom: 2px solid transparent;
+}
+
+.tab-btn.active {
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
+}
+
+.tab-content { display: none; }
+.tab-content.active { display: block; animation: fadeIn 0.3s ease; }
+
+</style>
+
+<div class="fade-enter fade-enter-active">
+
+    <div class="tabs" id="cuadresTabs">
+        <button class="tab-btn active" data-tab="tab-diario">Cuadre Diario</button>
+        <button class="tab-btn" data-tab="tab-mensual">Cuadre Mensual</button>
+    </div>
+
+    <!-- TAB: DIARIO -->
+    <div class="tab-content active" id="tab-diario">
+        <div class="report-period">
+            <div>
+                <h2 style="margin: 0; color: var(--color-text-main);">Resumen del Día</h2>
+                <p style="margin: 0; color: var(--color-text-muted);">Visualice el balance diario del gimnasio.</p>
+            </div>
+            <div style="display: flex; gap: 1rem; align-items: center;">
+                <label style="font-size: 0.875rem; color: var(--color-text-muted);">Seleccionar Fecha:</label>
+                <input type="date" id="dateFilterDiario" class="form-control" style="width: auto;">
+                <button class="btn btn-primary" id="btnImprimirDiario" title="Imprimir Reporte">
+                    <i class="fa-solid fa-print"></i> Imprimir
+                </button>
+            </div>
+        </div>
+
+        <div class="report-summary-grid">
+            <div class="report-card">
+                <div class="rc-title"><i class="fa-solid fa-cart-shopping"></i> Ventas (Productos)</div>
+                <div class="rc-value val-green" id="cdVentas">$0.00</div>
+            </div>
+            <div class="report-card">
+                <div class="rc-title"><i class="fa-solid fa-id-card"></i> Membresías</div>
+                <div class="rc-value val-green" id="cdMembresias">$0.00</div>
+            </div>
+            <div class="report-card">
+                <div class="rc-title"><i class="fa-solid fa-users"></i> Pagos Entrenadores</div>
+                <div class="rc-value val-red" id="cdEntrenadores">$0.00</div>
+            </div>
+            <div class="report-card" id="cdBalanceCard">
+                <div class="rc-title"><i class="fa-solid fa-scale-balanced"></i> Balance Total</div>
+                <div class="rc-value" id="cdBalance">$0.00</div>
+            </div>
+        </div>
+
+        <div class="card mt-2">
+            <h3>Historial Reciente (Últimos 30 días)</h3>
+            <div class="data-table-wrapper" style="max-height: 300px;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Ingresos (V+M)</th>
+                            <th>Egresos</th>
+                            <th>Balance</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaHistorialDiario">
+                        <!-- Dynamic -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div> <!-- /tab-diario -->
+
+    <!-- TAB: MENSUAL -->
+    <div class="tab-content" id="tab-mensual">
+        <div class="report-period">
+            <div>
+                <h2 style="margin: 0; color: var(--color-text-main);">Cierre Mensual</h2>
+                <p style="margin: 0; color: var(--color-text-muted);">Balance general por mes acumulado de los cuadres diarios.</p>
+            </div>
+            <div style="display: flex; gap: 1rem; align-items: center;">
+                <select id="selMes" class="form-control" style="width: 150px;">
+                    <option value="1">Enero</option>
+                    <option value="2">Febrero</option>
+                    <option value="3">Marzo</option>
+                    <option value="4">Abril</option>
+                    <option value="5">Mayo</option>
+                    <option value="6">Junio</option>
+                    <option value="7">Julio</option>
+                    <option value="8">Agosto</option>
+                    <option value="9">Septiembre</option>
+                    <option value="10">Octubre</option>
+                    <option value="11">Noviembre</option>
+                    <option value="12">Diciembre</option>
+                </select>
+                <select id="selAnio" class="form-control" style="width: 100px;">
+                    <!-- Populated by JS -->
+                </select>
+                <button class="btn btn-secondary" id="btnRecalcularMensual" title="Forzar Recálculo">
+                    <i class="fa-solid fa-rotate-right"></i> Generar
+                </button>
+                <button class="btn btn-primary" id="btnImprimirMensual" title="Imprimir Reporte">
+                    <i class="fa-solid fa-print"></i> Imprimir
+                </button>
+            </div>
+        </div>
+
+        <div class="report-summary-grid">
+            <div class="report-card">
+                <div class="rc-title"><i class="fa-solid fa-arrow-trend-up"></i> Total Ingresos Brutos</div>
+                <div class="rc-value val-green" id="cmIngresos">$0.00</div>
+            </div>
+            <div class="report-card">
+                <div class="rc-title"><i class="fa-solid fa-arrow-trend-down"></i> Total Egresos</div>
+                <div class="rc-value val-red" id="cmEgresos">$0.00</div>
+            </div>
+            <div class="report-card" id="cmBalanceCard">
+                <div class="rc-title"><i class="fa-solid fa-scale-balanced"></i> Balance Neto del Mes</div>
+                <div class="rc-value" id="cmBalance">$0.00</div>
+            </div>
+        </div>
+
+        <div class="card mt-2">
+            <h3>Archivos de Meses Anteriores</h3>
+            <div class="data-table-wrapper" style="max-height: 300px;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Mes/Año</th>
+                            <th>Ingresos Totales</th>
+                            <th>Egresos Totales</th>
+                            <th>Balance Neto</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaHistorialMensual">
+                        <!-- Dynamic -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div> <!-- /tab-mensual -->
+
+</div>
